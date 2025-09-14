@@ -1,0 +1,17 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Verification {
+  id            Int      @id @default(autoincrement())
+  phone         String
+  simSwap       Boolean?
+  kycValid      Boolean?
+  locationMatch Boolean?
+  createdAt     DateTime @default(now())
+}
