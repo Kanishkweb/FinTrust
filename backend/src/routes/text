@@ -1,0 +1,63 @@
+getSimSwapDate
+{
+    "lastSwap": {
+        "latestSimChange": "2025-09-14T08:46:36.515Z"
+    }
+}
+
+Device identifier type	Device identifier	HTTP status code	HTTP status code description	Response description
+Phone Number	+99999991000	200	Success	SIM swap has occurred
+Phone Number	+99999991001	200	Success	SIM swap has not occurred
+
+// ------------------------------------------------------------------------
+verifySimSwap
+{
+    "swapped": {
+        "swapped": true
+    }
+}
+Response	Type	Description
+{"swapped":true}	boolean	Indicates, that a SIM swap has occurred.
+{"swapped":false}	boolean	Indicates, that a SIM swap has not occurred.
+// --------------------------------------------------------------------------
+activeCallForwarding
+{
+    "services": [
+        "unconditional",
+        "conditional_no_answer"
+    ]
+}
+inactive	string	Indicates, that there are no call forwarding services activated.
+unconditional	string	Indicates, that a call is forwarded independently from the device status.
+conditional_busy	string	Indicates, that a call is forwarded if the device is on an active call.
+conditional_not_reachable	string	Indicates, that a call is forwarded if the device is not reachable.
+conditional_no_answer	string	Indicates, that a call is forwarded if the device doesn't answer the incoming call.
+// -------------------------------------------------------------------------
+UnconditionalCallForwarding
+{
+    "phone": "+99999991001",
+    "unconditionalForwarding": {
+        "active": false
+    }
+}
+true	boolean	Indicates that the unconditional call forwarding service is active.
+false	boolean	Indicates that the unconditional call forwarding service is inactive.
+
+// --------------------------------------------------------------------------
+Simulated Call Forwarding scenarios
+header link
+The Network as Code simulators have been configured to provide specific call forwarding results for specific simulated devices based on their device identifier. This will be helpful in testing your code against the different responses, including possible errors, by simply substituting the device identifier in your code.
+
+The device identifiers and their responses can be found in the following table:
+
+Device identifier type	device identifier	HTTP status code	HTTP status code description	Response description
+Phone Number	+99999991000	200	Success	Unconditional call forwarding enabled
+Phone Number	+99999991001	200	Success	All forwarding services inactive
+Phone Number	+99999991111	200	Success	All forwarding services enabled
+Phone Number	+99999990400	400	Bad Request	
+Phone Number	+99999990404	404	Not found	
+Phone Number	+99999990422	422	Unprocessable Entity	
+Phone Number	+99999990500	500	Internal Server Error	
+Phone Number	+99999990502	502	Bad Gateway	
+Phone Number	+99999990503	503	Service Unavailable	
+Phone Number	+99999990504	504	Gateway Timeout	

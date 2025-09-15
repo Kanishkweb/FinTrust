@@ -1,5 +1,5 @@
 import axios from "axios";
-
+import { saveLog } from "../utils/saveLog.js";
 // Get SIM Swap Date
 export const getSimSwapDate = async (req, res) => {
   try {
@@ -21,11 +21,18 @@ export const getSimSwapDate = async (req, res) => {
       }
     );
 
-    res.json({
-      lastSwap: response.data,
+    // ✅ save only clean data
+    saveLog({
+      api: "getSimSwapDate",
+      phoneNumber,
+      response: response.data,
     });
+    res.json(response.data);
   } catch (error) {
-    console.error("getSimSwapDate Error:", error.response?.data || error.message);
+    console.error(
+      "getSimSwapDate Error:",
+      error.response?.data || error.message
+    );
     res.status(500).json({
       error: error.response?.data || error.message,
     });
@@ -52,12 +59,18 @@ export const verifySimSwap = async (req, res) => {
         },
       }
     );
-
-    res.json({
-      swapped: response.data,
+    // ✅ save only clean data
+    saveLog({
+      api: "verifySimSwap",
+      phoneNumber,
+      response: response.data,
     });
+    res.json(response.data);
   } catch (error) {
-    console.error("verifySimSwap Error:", error.response?.data || error.message);
+    console.error(
+      "verifySimSwap Error:",
+      error.response?.data || error.message
+    );
     res.status(500).json({
       error: error.response?.data || error.message,
     });

@@ -1,17 +1,17 @@
 import axios from "axios";
-
+import { saveLog } from "../utils/saveLog.js";
 // ✅ Retrieve all active call forwarding services
 export const activeCallForwarding = async (req, res) => {
   try {
-    const phone  = req.body.phoneNumber;
-    console.log(phone);
-    if (!phone) {
+    const phoneNumber = req.body.phoneNumber;
+    // console.log(phone);
+    if (!phoneNumber) {
       return res.status(400).json({ error: "Phone number is required" });
     }
-    
+
     const response = await axios.post(
       "https://network-as-code.p-eu.rapidapi.com/passthrough/camara/v1/call-forwarding-signal/call-forwarding-signal/v0.3/call-forwardings",
-      { phoneNumber: phone },
+      { phoneNumber: phoneNumber },
       {
         headers: {
           "Content-Type": "application/json",
@@ -22,11 +22,18 @@ export const activeCallForwarding = async (req, res) => {
     );
     console.log("hello prismpaa");
 
-    return res.json({
-      services: response.data, // e.g. ["unconditional", "conditional_busy"]
+    // ✅ save only clean data
+    saveLog({
+      api: "activeCallForwarding",
+      phoneNumber,
+      response: response.data,
     });
+    res.json(response.data);
   } catch (error) {
-    console.error("getCallForwarding Error:", error.response?.data || error.message);
+    console.error(
+      "getCallForwarding Error:",
+      error.response?.data || error.message
+    );
     res.status(error.response?.status || 500).json({
       error: error.response?.data || "Failed to fetch call forwarding services",
     });
@@ -36,15 +43,15 @@ export const activeCallForwarding = async (req, res) => {
 // ✅ Verify unconditional call forwarding
 export const UnconditionalCallForwarding = async (req, res) => {
   try {
-    const phone = req.body.phoneNumber;
+    const phoneNumber = req.body.phoneNumber;
 
-    if (!phone) {
+    if (!phoneNumber) {
       return res.status(400).json({ error: "Phone number is required" });
     }
 
     const response = await axios.post(
       "https://network-as-code.p-eu.rapidapi.com/passthrough/camara/v1/call-forwarding-signal/call-forwarding-signal/v0.3/unconditional-call-forwardings",
-      { phoneNumber: phone },
+      { phoneNumber: phoneNumber },
       {
         headers: {
           "Content-Type": "application/json",
@@ -54,14 +61,21 @@ export const UnconditionalCallForwarding = async (req, res) => {
       }
     );
 
-    return res.json({
-      phone,
-      unconditionalForwarding: response.data, // true / false
+    // ✅ save only clean data
+    saveLog({
+      api: "UnconditionalCallForwarding",
+      phoneNumber,
+      response: response.data,
     });
+    return res.json(response.data);
   } catch (error) {
-    console.error("verifyUnconditionalForwarding Error:", error.response?.data || error.message);
+    console.error(
+      "verifyUnconditionalForwarding Error:",
+      error.response?.data || error.message
+    );
     res.status(error.response?.status || 500).json({
-      error: error.response?.data || "Failed to verify unconditional forwarding",
+      error:
+        error.response?.data || "Failed to verify unconditional forwarding",
     });
   }
 };
