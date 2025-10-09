@@ -1,0 +1,753 @@
+//   "Api Name" - "Device Status Camera" 
+
+
+
+Red Flag  -------------------- schema  for samjhne ke liye   
+{
+  "type": "object",
+  "required": [
+    "connectivityStatus"
+  ],
+  "properties": {
+    "connectivityStatus": {
+      "description": "CONNECTED_DATA: The device is connected to the network for Data usage\n\nCONNECTED_SMS: The device is connected to the network for SMS usage\n\nNOT_CONNECTED: The device is not connected\n",
+      "type": "string",
+      "enum": [
+        "CONNECTED_DATA",
+        "CONNECTED_SMS",
+        "NOT_CONNECTED"
+      ]
+    }
+  }
+}
+Yeah Main response hai upr wala bss schema hai taki saare cases samjh lo result niche wala hai 
+green flag ----------/--------------------------------
+{
+  "connectivityStatus": "CONNECTED_DATA"
+}
+
+
+
+// Api name - Device Status 
+
+ schemaa ki backchodii ---------------------------------------------
+ {
+  "properties": {
+    "connectivityStatus": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "CONNECTED_DATA",
+            "CONNECTED_SMS",
+            "NOT_CONNECTED"
+          ],
+          "title": "ConnectivityStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "store the connectivity status for given device for device status v0.5.1",
+      "examples": [
+        "CONNECTED_DATA"
+      ]
+    },
+    "reachabilityStatus": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "CONNECTED_DATA",
+            "CONNECTED_SMS",
+            "NOT_CONNECTED"
+          ],
+          "title": "ConnectivityStatus"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "store the reachability status for given device for device status v0.6.0",
+      "examples": [
+        "CONNECTED_DATA"
+      ]
+    },
+    "lastStatusTime": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Laststatustime",
+      "description": "Last time that the associated device reachability status was updated",
+      "examples": [
+        "2024-02-20T10:41:38.657Z"
+      ]
+    }
+  },
+  "type": "object",
+  "title": "ConnectivityStatusResponse"
+}
+
+
+main kaam ki chissss -----------------------------------------
+green flag -------------------------------------------------- main responce
+
+{
+  "connectivityStatus": {
+    "0": "C",
+    "1": "O",
+    "2": "N",
+    "3": "N",
+    "4": "E",
+    "5": "C",
+    "6": "T",
+    "7": "E",
+    "8": "D",
+    "9": "_",
+    "10": "D",
+    "11": "A",
+    "12": "T",
+    "13": "A"
+  },
+  "reachabilityStatus": {
+    "0": "C",
+    "1": "O",
+    "2": "N",
+    "3": "N",
+    "4": "E",
+    "5": "C",
+    "6": "T",
+    "7": "E",
+    "8": "D",
+    "9": "_",
+    "10": "D",
+    "11": "A",
+    "12": "T",
+    "13": "A"
+  },
+  "lastStatusTime": {}
+}
+
+
+
+// Api name - KYC Match
+
+reg flag schema --------------------------------------------------------------------
+
+{
+  "type": "object",
+  "properties": {
+    "idDocumentMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether Id number associated to the ID document of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "nameMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the complete name of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "nameMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "givenNameMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether First name/given name of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "givenNameMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "familyNameMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether last name/ family name/ surname of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "familyNameMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "nameKanaHankakuMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether complete name of the customer in Hankaku-Kana format (reading of name) for Japan matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "nameKanaHankakuMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "nameKanaZenkakuMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether complete name of the customer in Zenkaku-Kana format (reading of name) for Japan matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "nameKanaZenkakuMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "middleNamesMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the middle names of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "middleNamesScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "familyNameAtBirthMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the Family Name At Birth of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "familyNameAtBirthMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "addressMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether complete address of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "addressMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "streetNameMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the street name of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "streetNameMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "streetNumberMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the street number of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "streetNumberMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "postalCodeMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the postal code / zip code of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "regionMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the region of the customer's address matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "regionMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "localityMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the locality of the customer's address matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "localityMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "countryMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the country of the customer's address matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "houseNumberExtensionMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the house number extension of the customer's address with the one on the Operator's system."
+        }
+      ]
+    },
+    "birthdateMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the birthdate of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "emailMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the email address of the customer matches with the one on the Operator's system."
+        }
+      ]
+    },
+    "emailMatchScore": {
+      "type": "integer",
+      "description": "Indicates the similarity score assigned to the input value when it does not exactly match the value stored in the operator's system. This property shall only be returned when the value of the corresponding match field is `false`.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "genderMatch": {
+      "allOf": [
+        {
+          "type": "string",
+          "enum": [
+            "true",
+            "false",
+            "not_available"
+          ]
+        },
+        {
+          "description": "Indicates whether the gender of the customer matches with the one on the Operator's system."
+        }
+      ]
+    }
+  }
+}
+
+
+main bakchodi 
+green flag ------------------------------------------------------------------------------
+{
+  "idDocumentMatch": "true",
+  "nameMatch": "true",
+  "givenNameMatch": "not_available",
+  "familyNameMatch": "not_available",
+  "nameKanaHankakuMatch": "true",
+  "nameKanaZenkakuMatch": "false",
+  "middleNamesMatch": "true",
+  "familyNameAtBirthMatch": "false",
+  "familyNameAtBirthMatchScore": 90,
+  "addressMatch": "true",
+  "streetNameMatch": "true",
+  "streetNumberMatch": "true",
+  "postalCodeMatch": "true",
+  "regionMatch": "true",
+  "localityMatch": "not_available",
+  "countryMatch": "true",
+  "houseNumberExtensionMatch": "not_available",
+  "birthdateMatch": "false",
+  "emailMatch": "false",
+  "emailMatchScore": 87,
+  "genderMatch": "false"
+}
+
+
+// API Name location verification
+
+red flag --------------------------------------------------------------
+
+{
+  "properties": {
+    "verificationResult": {
+      "description": "Result of a verification request: TRUE|FALSE|PARTIAL|UNKNOWN",
+      "examples": [
+        "TRUE",
+        "FALSE"
+      ],
+      "type": "string",
+      "enum": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "PARTIAL"
+      ],
+      "title": "VerificationResult"
+    },
+    "lastLocationTime": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Lastlocationtime",
+      "description": "Timestamp of the last location information"
+    },
+    "matchRate": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "maximum": 99,
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "format": "int32",
+      "title": "Matchrate",
+      "description": "Estimation of the match rate between the area in the request (R), and area where the network locates the device (N), calculated as the percent value of the intersection of both areas divided by the network area, that is (R ∩ N) / N * 100. Included only if VerificationResult is PARTIAL.",
+      "examples": [
+        "74",
+        "60"
+      ],
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "type": "object",
+  "required": [
+    "verificationResult"
+  ],
+  "title": "VerifyLocationResponse"
+}
+
+
+greeen flag --------------------------------------------------------------------------------------
+
+{
+  "verificationResult": "TRUE",
+  "lastLocationTime": {},
+  "matchRate": {}
+}
+
+
+//  API Name - Device Swap 
+
+red flag -----------------------------------------------------------------------------
+
+{
+  "type": "object",
+  "required": [
+    "latestDeviceChange"
+  ],
+  "properties": {
+    "latestDeviceChange": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Timestamp of latest device swap performed. It must follow [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339#section-5.6) and must have time zone. Recommended format is yyyy-MM-dd'T'HH:mm:ss.SSSZ (i.e. which allows 2023-07-03T14:27:08.312+02:00 or 2023-07-03T12:27:08.312Z)"
+    }
+  }
+}
+
+green flag -------------------------------------------------------------------
+
+{
+  "latestDeviceChange": "2023-07-03T14:27:08.312+02:00"
+}
+
+
+
+// API Name - RetrieveSImSwapDate
+
+green flag ----------------------------------------------------------------------
+
+{
+  "latestSimChange": "2025-10-04T09:03:53.581494Z",
+  "monitoredPeriod": null
+}
+
+// API Name - checkSimSwap
+
+green flag ---------------------------------------------------------------------
+
+{
+  "swapped": true
+}
+
+// API Name - activeCallForwarding
+
+green flag ---------------------------------------------------------------------
+
+{
+   "responce" :  "unconditional", 
+   "conditional_no_answer"
+}
+
+// API Name - unconditionalCallForwarding
+
+green flag --------------------------------------------------------------------
+
+{
+    "active": false
+}
+
+// API Name - DeviceStatusRoaming 
+
+green flag -------------------------------------------------------------------
+
+{
+  "lastStatusTime": {},
+  "roaming": true,
+  "countryCode": {},
+  "countryName": {}
+}
+
+// Sand Box Information --------------------------------------------------------------------------
+
+getSimSwapDate
+{
+    "lastSwap": {
+        "latestSimChange": "2025-09-14T08:46:36.515Z"
+    }
+}
+
+Device identifier type	Device identifier	HTTP status code	HTTP status code description	Response description
+Phone Number	+99999991000	200	Success	SIM swap has occurred
+Phone Number	+99999991001	200	Success	SIM swap has not occurred
+
+// ------------------------------------------------------------------------
+verifySimSwap
+{
+    "swapped": {
+        "swapped": true
+    }
+}
+Response	Type	Description
+{"swapped":true}	boolean	Indicates, that a SIM swap has occurred.
+{"swapped":false}	boolean	Indicates, that a SIM swap has not occurred.
+// --------------------------------------------------------------------------
+activeCallForwarding
+{
+    "services": [
+        "unconditional",
+        "conditional_no_answer"
+    ]
+}
+inactive	string	Indicates, that there are no call forwarding services activated.
+unconditional	string	Indicates, that a call is forwarded independently from the device status.
+conditional_busy	string	Indicates, that a call is forwarded if the device is on an active call.
+conditional_not_reachable	string	Indicates, that a call is forwarded if the device is not reachable.
+conditional_no_answer	string	Indicates, that a call is forwarded if the device doesn't answer the incoming call.
+// -------------------------------------------------------------------------
+UnconditionalCallForwarding
+{
+    "phone": "+99999991001",
+    "unconditionalForwarding": {
+        "active": false
+    }
+}
+true	boolean	Indicates that the unconditional call forwarding service is active.
+false	boolean	Indicates that the unconditional call forwarding service is inactive.
+
+// --------------------------------------------------------------------------
+Simulated Call Forwarding scenarios
+header link
+The Network as Code simulators have been configured to provide specific call forwarding results for specific simulated devices based on their device identifier. This will be helpful in testing your code against the different responses, including possible errors, by simply substituting the device identifier in your code.
+
+The device identifiers and their responses can be found in the following table:
+
+Device identifier type	device identifier	HTTP status code	HTTP status code description	Response description
+Phone Number	+99999991000	200	Success	Unconditional call forwarding enabled
+Phone Number	+99999991001	200	Success	All forwarding services inactive
+Phone Number	+99999991111	200	Success	All forwarding services enabled
+Phone Number	+99999990400	400	Bad Request	
+Phone Number	+99999990404	404	Not found	
+Phone Number	+99999990422	422	Unprocessable Entity	
+Phone Number	+99999990500	500	Internal Server Error	
+Phone Number	+99999990502	502	Bad Gateway	
+Phone Number	+99999990503	503	Service Unavailable	
+Phone Number	+99999990504	504	Gateway Timeout	
+
+/////////////////////////////////////////////////////////////////////////////

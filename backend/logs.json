@@ -1,76 +1,124 @@
 [
   {
-    "api": "getSimSwapDate",
-    "phoneNumber": "+9999991001",
-    "response": {
-      "latestSimChange": "2025-09-14T09:45:45.735Z"
-    },
-    "checkedAt": "2025-09-14T09:55:46.064Z"
+    "number": "+919368547165",
+    "isScammer": false,
+    "timestamp": "2025-10-08T13:41:25.315Z",
+    "results": [
+      {
+        "endpoint": "device-status-camera",
+        "response": {
+          "connectivityStatus": true
+        }
+      },
+      {
+        "endpoint": "device-status",
+        "response": {
+          "lastStatusTime": "2025-10-06T06:34:03.000Z"
+        }
+      },
+      {
+        "endpoint": "device-status-roaming",
+        "response": {
+          "roaming": false
+        }
+      },
+      {
+        "endpoint": "device-Swap",
+        "response": {
+          "latestDeviceChange": "2025-10-05T13:41:25.298Z"
+        }
+      },
+      {
+        "endpoint": "location-verification",
+        "response": {
+          "verificationResult": "FALSE"
+        }
+      },
+      {
+        "endpoint": "simSwapDate",
+        "response": {
+          "latestSimChange": "2024-10-08T13:41:25.301Z"
+        }
+      },
+      {
+        "endpoint": "activeCallForwarding",
+        "response": {
+          "response": true
+        }
+      },
+      {
+        "endpoint": "unconditionalCallForwarding",
+        "response": {
+          "active": false
+        }
+      },
+      {
+        "endpoint": "retrieveSimSwapDate",
+        "response": {
+          "latestSimChange": "2025-04-08T13:41:25.305Z"
+        }
+      }
+    ]
   },
   {
-    "api": "getSimSwapDate",
-    "phoneNumber": "+9999991000",
-    "response": {
-      "latestSimChange": "2025-09-14T09:49:08.585Z"
-    },
-    "checkedAt": "2025-09-14T09:59:08.923Z"
-  },
-  {
-    "api": "verifySimSwap",
-    "phoneNumber": "+999991000",
-    "response": {
-      "swapped": true
-    },
-    "checkedAt": "2025-09-14T10:01:18.863Z"
-  },
-  {
-    "api": "UnconditionalCallForwarding",
-    "phoneNumber": "+99999991001",
-    "response": {
-      "active": false
-    },
-    "checkedAt": "2025-09-14T10:05:44.312Z"
-  },
-  {
-    "api": "activeCallForwarding",
-    "phoneNumber": "+999991000",
-    "response": [
-      "unconditional",
-      "conditional_no_answer"
-    ],
-    "checkedAt": "2025-09-14T10:07:37.356Z"
-  },
-  {
-    "api": "getSimSwapDate",
-    "phoneNumber": "+9999991001",
-    "response": {
-      "latestSimChange": "2025-09-15T06:28:40.039Z"
-    },
-    "checkedAt": "2025-09-15T06:38:41.057Z"
-  },
-  {
-    "api": "verifySimSwap",
-    "phoneNumber": "+999991000",
-    "response": {
-      "swapped": true
-    },
-    "checkedAt": "2025-09-15T06:40:21.696Z"
-  },
-  {
-    "api": "activeCallForwarding",
-    "phoneNumber": "+999991000",
-    "response": [
-      "unconditional",
-      "conditional_no_answer"
-    ],
-    "checkedAt": "2025-09-15T06:43:14.953Z"
-  },
-  {
-    "api": "UnconditionalCallForwarding",
-    "phoneNumber": "+99999991001",
-    "response": {
-      "active": false
-    },
-    "checkedAt": "2025-09-15T06:45:43.607Z"
+    "number": "+919368547165",
+    "isScammer": false,
+    "timestamp": "2025-10-09T08:48:52.038Z",
+    "results": [
+      {
+        "endpoint": "device-status-camera",
+        "response": {
+          "connectivityStatus": false
+        }
+      },
+      {
+        "endpoint": "device-status",
+        "response": {
+          "lastStatusTime": "2025-10-06T10:24:43.000Z"
+        }
+      },
+      {
+        "endpoint": "device-status-roaming",
+        "response": {
+          "roaming": true
+        }
+      },
+      {
+        "endpoint": "device-Swap",
+        "response": {
+          "latestDeviceChange": "2025-10-06T08:48:52.027Z"
+        }
+      },
+      {
+        "endpoint": "location-verification",
+        "response": {
+          "verificationResult": "FALSE"
+        }
+      },
+      {
+        "endpoint": "simSwapDate",
+        "response": {
+          "latestSimChange": "2025-08-09T08:48:52.029Z"
+        }
+      },
+      {
+        "endpoint": "activeCallForwarding",
+        "response": {
+          "response": true
+        }
+      },
+      {
+        "endpoint": "unconditionalCallForwarding",
+        "response": {
+          "active": true
+        }
+      },
+      {
+        "endpoint": "retrieveSimSwapDate",
+        "response": {
+          "latestSimChange": "2025-09-09T08:48:52.032Z"
+        }
+      }
+    ]
   }
 ]
