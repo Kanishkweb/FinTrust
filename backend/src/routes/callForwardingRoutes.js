@@ -1,5 +1,5 @@
 import express from "express";
-import { activeCallForwarding,UnconditionalCallForwarding } from "../controller/callForwarding.js";
+import { activeCallForwarding,UnconditionalCallForwarding } from "../controller/callForwardingController.js";
 
 const router = express.Router();
 

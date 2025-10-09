@@ -7,6 +7,9 @@ export const getActiveCallForwarding = (req, res) => {
 
   // Scammer number
   const scammer = "+919310554680";
+
+  // 919368547165
+  // 918882892502
   let response;
 
   if (phoneNumber === scammer) {

@@ -1,5 +1,5 @@
 import express from "express";
-import { getSimSwapDate, verifySimSwap } from "../controller/simSwapController.js";
+import { getSimSwapDate, verifySimSwap } from "../controller/checkSimSwap.js";
 
 const router = express.Router();
 
