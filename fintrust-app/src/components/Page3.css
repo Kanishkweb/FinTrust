@@ -1,0 +1,150 @@
+/* 🌟 Global Reset */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #002400;
+  color: white;
+  height: 100%;       /* Full height */
+  overflow: hidden;   /* Disable page scrolling */
+  box-sizing: border-box;
+}
+
+/* 🌿 Main Container */
+.terms-container {
+  height: 100vh;                 /* Full viewport height */
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Space between title, content, button */
+  align-items: center;
+  overflow: hidden;              /* Prevent scrolling inside container */
+}
+
+/* 📝 Title */
+.terms-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 20px 0;
+  line-height: 1.2;
+}
+
+/* 🖼️ Header / Illustration Image */
+.terms-image {
+  width: auto;
+  max-width: 50%;       /* Responsive size */
+  max-height: 25%;      /* Ensure it doesn't overflow */
+  background-image: url('../assets/page3.png'); /* Update with your image */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin: 10px 0;
+}
+
+/* 📄 Terms Text */
+.terms-text {
+  font-size: 14px;
+  text-align: left;
+  max-width: 90%;
+  max-height: 40%;     /* Prevent overflow */
+  overflow: hidden;    /* Hide extra content */
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.terms-text ol {
+  padding-left: 20px;
+}
+
+.terms-text li {
+  margin-bottom: 10px;
+}
+
+/* ⚪ Pagination Dots */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  background-color: #bbb;
+  border-radius: 50%;
+  margin: 0 4px;
+  transition: background-color 0.3s;
+}
+
+.dot.active {
+  background-color: #24a148;
+}
+
+/* ▶️ Continue Button */
+.continue-button {
+  background-color: #24a148;
+  color: white;
+  border: none;
+  padding: 14px 60px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background-color 0.3s;
+}
+
+.continue-button:hover {
+  background-color: #1f8f3b;
+}
+
+/* 📱 Responsive Styles */
+@media (max-width: 1024px) {
+  .terms-image {
+    max-width: 40%;
+    max-height: 25%;
+  }
+}
+
+@media (max-width: 768px) {
+  .terms-title {
+    font-size: 20px;
+  }
+
+  .terms-text {
+    font-size: 13px;
+    max-width: 90%;
+    max-height: 35%;
+  }
+
+  .terms-image {
+    max-width: 35%;
+    max-height: 20%;
+  }
+
+  .continue-button {
+    padding: 12px 40px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terms-title {
+    font-size: 18px;
+  }
+
+  .terms-text {
+    font-size: 12px;
+    max-height: 30%;
+  }
+
+  .terms-image {
+    max-width: 30%;
+    max-height: 15%;
+  }
+
+  .continue-button {
+    padding: 10px 30px;
+    font-size: 14px;
+  }
+}

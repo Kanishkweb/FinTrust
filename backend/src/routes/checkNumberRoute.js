@@ -38,7 +38,7 @@ router.post("/check-number", async (req, res) => {
           const response = await axios.post(`${baseURL}/${endpoint}`, { phoneNumber: number });
           return { endpoint, response: response.data };
         } catch (err) {
-          return { endpoint, error: err.message };
+          return { endpoint, response: { error: err.message } };
         }
       })
     );
@@ -50,18 +50,10 @@ router.post("/check-number", async (req, res) => {
       results,
     };
 
-    // Save in logs.json
+    // Save in logs.json (clear previous content)
     const logPath = path.join(__dirname, "logs.json");
-    let logs = [];
 
-    if (fs.existsSync(logPath)) {
-      const data = fs.readFileSync(logPath, "utf-8");
-      logs = data ? JSON.parse(data) : [];
-    }
-
-    logs.push(finalData);
-
-    fs.writeFileSync(logPath, JSON.stringify(logs, null, 2));
+    fs.writeFileSync(logPath, JSON.stringify([finalData], null, 2)); // overwrite with new result
 
     res.status(200).json({ message: "Data saved to logs.json", data: finalData });
   } catch (error) {

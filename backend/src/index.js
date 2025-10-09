@@ -2,7 +2,7 @@ import express from "express";
 import dotenv from "dotenv";
 dotenv.config();
 
-import simSwapRoutes from "./routes/simSwapRoutes.js";
+// import simSwapRoutes from "./routes/simSwapRoutes.js";
 import callForwardingRoutes from "./routes/callForwardingRoutes.js";
 import deviceStatusRoutes from "./routes/deviceStatusRoutes.js";
 import checkNumberRoute from "./routes/checkNumberRoute.js";
@@ -38,7 +38,7 @@ app.get("/auth/google/callback",
 
 // All App Routes ------------------------------------------------------------
 app.use("/api", deviceStatusRoutes);
-app.use("/api/sim-swap", simSwapRoutes);
+// app.use("/api/sim-swap", simSwapRoutes);
 app.use("/api/call",callForwardingRoutes);
 app.use("/api", checkNumberRoute);
 // ---------------------------------------------------------------------------

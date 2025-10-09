@@ -1,4 +1,54 @@
 import React from "react";
+<<<<<<< HEAD
+import { useNavigate } from "react-router-dom"; // ✅ import hook
+import './Home.css';
+import fingerprintIcon from "../assets/ellipse-1.svg";
+
+const Home = () => {
+  const navigate = useNavigate(); // ✅ initialize
+
+  const paginationDots = [true, false, false, false];
+
+  return (
+    <main className="main-container">
+      {/* Title */}
+      <header className="title-container">
+        <h1 className="title">
+          FraudNoMore <span role="img" aria-label="wave">👋</span>
+        </h1>
+      </header>
+
+      {/* Fingerprint Icon */}
+      <div className="fingerprint-container">
+        <img src={fingerprintIcon} alt="Fingerprint Icon" className="fingerprint-icon" />
+      </div>
+
+      {/* Tagline */}
+      <section className="tagline-container">
+        <p>Stay Secure</p>
+        <p>Stay Connected</p>
+        <p>Stay Ahead</p>
+      </section>
+
+      {/* Pagination Dots */}
+      {/* <nav className="pagination-container" aria-label="Pagination dots">
+        {paginationDots.map((isActive, idx) => (
+          <span key={idx} className={`dot ${isActive ? "active" : ""}`} />
+        ))}
+      </nav> */}
+
+      {/* Next Button */}
+      <div className="button-container">
+        <button className="next-button" onClick={() => navigate("/page1")}>
+          Next
+        </button>
+      </div>
+    </main>
+  );
+};
+
+export default Home;
+=======
 import ellipse1 from "../assets/ele1.svg";
 import ellipse2 from "../assets/ele2.svg";
 import vector from "../assets/vector.svg";
@@ -94,3 +144,4 @@ export const IphoneProMax = () => {
     </main>
   );
 };
+>>>>>>> 23c33712f62b4aa73d06abae277c3f6411efad50

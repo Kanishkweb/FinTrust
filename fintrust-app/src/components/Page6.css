@@ -1,0 +1,129 @@
+/* 🌟 Page6 - Analyzing Data Page */
+
+.page6-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  background-color: #051405;
+  background-image: radial-gradient(
+    circle at 50% 10%,
+    rgba(75, 140, 75, 0.1),
+    #051405 60%
+  );
+  color: white;
+  position: relative;
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* 🔹 Mock Status Bar */
+.status-bar {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+.status-icons {
+  display: flex;
+  gap: 6px;
+}
+
+.icon-box {
+  width: 16px;
+  height: 16px;
+  background-color: #4b8c4b;
+  border-radius: 3px;
+}
+
+/* 🔹 Main Content */
+.content-wrapper {
+  width: 100%;
+  max-width: 380px;
+  margin-top: 80px;
+}
+
+.page6-title {
+  font-size: 28px;
+  font-weight: 400;
+  color: #ffffff;
+  border-bottom: 2px solid #4b8c4b;
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.dots {
+  display: inline-block;
+  width: 24px;
+  text-align: left;
+}
+
+.page6-subtitle {
+  font-size: 15px;
+  color: #b0b0b0;
+  line-height: 1.6;
+  font-weight: 300;
+  padding: 0 10px;
+}
+
+/* 🔹 Spinner */
+.spinner {
+  width: 64px;
+  height: 64px;
+  border: 4px solid rgba(75, 140, 75, 0.4);
+  border-top-color: #4b8c4b;
+  border-radius: 50%;
+  margin: 40px auto;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* 🔹 Footer */
+.footer-text {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #888;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 🔹 Responsive */
+@media (max-width: 480px) {
+  .page6-title {
+    font-size: 22px;
+  }
+
+  .page6-subtitle {
+    font-size: 13px;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border-width: 3px;
+  }
+
+  .footer-text {
+    font-size: 11px;
+  }
+}

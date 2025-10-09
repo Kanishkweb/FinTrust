@@ -1,0 +1,206 @@
+/* 🌿 Page7 - Ultra Compact */
+
+.page7-container {
+  min-height: 100vh;
+  background-color: #001500;
+  font-family: "Inter", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.3rem;
+  color: white;
+}
+
+.page7-content {
+  width: 100%;
+  max-width: 340px;
+}
+
+/* 🔹 Header */
+.page7-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+  color: #38761d;
+}
+
+.fingerprint-icon {
+  color: #38761d;
+  padding: 2px;
+  border: 1px solid #38761d;
+  border-radius: 6px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.refresh-btn {
+  color: rgba(255, 255, 255, 0.7);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.7rem;
+  transition: 0.2s;
+}
+
+.refresh-btn:hover {
+  color: white;
+}
+
+/* 🔹 Title Section */
+.page7-title-section {
+  text-align: center;
+  margin: 0.8rem 0 1rem;
+}
+
+.page7-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.page7-subtitle {
+  font-size: 0.65rem;
+  color: #aaa;
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+/* 🔹 Score Card */
+.score-card {
+  width: 100%;
+  padding: 0 0.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.score-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.score-box {
+  background-color: #1a471a;
+  padding: 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid #38761d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.score-label {
+  font-size: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.score-value {
+  display: flex;
+  align-items: baseline;
+  color: #90ee90;
+  font-weight: 700;
+}
+
+.text-6xl {
+  font-size: 1.6rem;
+}
+
+.text-5xl {
+  font-size: 1.3rem;
+}
+
+/* 🔹 Risk Section */
+.risk-section {
+  width: 100%;
+  padding: 0 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.risk-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.risk-box {
+  background-color: black;
+  border: 1px solid #1a471a;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.risk-info {
+  display: flex;
+  align-items: center;
+}
+
+.risk-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #a3e635;
+  border-radius: 50%;
+  box-shadow: 0 0 5px #a3e635;
+}
+
+.risk-factor {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 0.4rem;
+}
+
+.risk-factor-bold {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.risk-detail {
+  color: #a3e635;
+  font-size: 0.65rem;
+  margin-top: 0.3rem;
+  margin-left: 0.8rem;
+  display: flex;
+  align-items: center;
+}
+
+/* 🔹 Footer */
+.page7-footer {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  padding-bottom: 0.3rem;
+  color: #777;
+  font-size: 0.55rem;
+  text-align: center;
+}
+
+/* 🔹 Responsive */
+@media (max-width: 480px) {
+  .page7-title {
+    font-size: 1.1rem;
+  }
+
+  .text-6xl {
+    font-size: 1.4rem;
+  }
+
+  .text-5xl {
+    font-size: 1.2rem;
+  }
+
+  .risk-factor,
+  .risk-factor-bold {
+    font-size: 0.8rem;
+  }
+
+  .risk-detail {
+    font-size: 0.6rem;
+  }
+
+  .page7-footer {
+    font-size: 0.5rem;
+  }
+}
+
+

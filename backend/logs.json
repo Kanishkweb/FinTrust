@@ -1,19 +1,19 @@
 [
   {
-    "number": "+919368547165",
+    "number": "+928976489786",
     "isScammer": false,
-    "timestamp": "2025-10-08T13:41:25.315Z",
+    "timestamp": "2025-10-09T11:20:54.087Z",
     "results": [
       {
         "endpoint": "device-status-camera",
         "response": {
-          "connectivityStatus": true
+          "connectivityStatus": false
         }
       },
       {
         "endpoint": "device-status",
         "response": {
-          "lastStatusTime": "2025-10-06T06:34:03.000Z"
+          "lastStatusTime": "2025-10-06T04:58:34.000Z"
         }
       },
       {
@@ -25,80 +25,19 @@
       {
         "endpoint": "device-Swap",
         "response": {
-          "latestDeviceChange": "2025-10-05T13:41:25.298Z"
+          "latestDeviceChange": "2025-10-05T11:20:54.074Z"
         }
       },
       {
         "endpoint": "location-verification",
         "response": {
-          "verificationResult": "FALSE"
+          "verificationResult": "TRUE"
         }
       },
       {
         "endpoint": "simSwapDate",
         "response": {
-          "latestSimChange": "2024-10-08T13:41:25.301Z"
-        }
-      },
-      {
-        "endpoint": "activeCallForwarding",
-        "response": {
-          "response": true
-        }
-      },
-      {
-        "endpoint": "unconditionalCallForwarding",
-        "response": {
-          "active": false
-        }
-      },
-      {
-        "endpoint": "retrieveSimSwapDate",
-        "response": {
-          "latestSimChange": "2025-04-08T13:41:25.305Z"
-        }
-      }
-    ]
-  },
-  {
-    "number": "+919368547165",
-    "isScammer": false,
-    "timestamp": "2025-10-09T08:48:52.038Z",
-    "results": [
-      {
-        "endpoint": "device-status-camera",
-        "response": {
-          "connectivityStatus": false
-        }
-      },
-      {
-        "endpoint": "device-status",
-        "response": {
-          "lastStatusTime": "2025-10-06T10:24:43.000Z"
-        }
-      },
-      {
-        "endpoint": "device-status-roaming",
-        "response": {
-          "roaming": true
-        }
-      },
-      {
-        "endpoint": "device-Swap",
-        "response": {
-          "latestDeviceChange": "2025-10-06T08:48:52.027Z"
-        }
-      },
-      {
-        "endpoint": "location-verification",
-        "response": {
-          "verificationResult": "FALSE"
-        }
-      },
-      {
-        "endpoint": "simSwapDate",
-        "response": {
-          "latestSimChange": "2025-08-09T08:48:52.029Z"
+          "latestSimChange": "2025-09-09T11:20:54.076Z"
         }
       },
       {
@@ -116,7 +55,7 @@
       {
         "endpoint": "retrieveSimSwapDate",
         "response": {
-          "latestSimChange": "2025-09-09T08:48:52.032Z"
+          "latestSimChange": "2025-04-09T11:20:54.080Z"
         }
       }
     ]

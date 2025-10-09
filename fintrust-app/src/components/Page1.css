@@ -1,0 +1,126 @@
+/* 🌟 Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page container */
+.page1 {
+  height: 100vh;          /* 🔹 scroll nahi hoga, viewport ke andar rahega */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #011d01, #062a06);
+  text-align: center;
+  padding: 20px;
+  color: white;
+  overflow: hidden;       /* 🔹 extra content scroll nahi kare */
+}
+
+/* Top Image */
+.image-container {
+  margin-top: 20px;
+}
+
+.illustration {
+  width: 400px;           /* 🔹 image choti kar di */
+  height: auto;           /* 🔹 aspect ratio maintain */
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); } /* 🔹 floating thoda kam */
+  100% { transform: translateY(0px); }
+}
+
+/* Feature Boxes Horizontal */
+.feature-boxes {
+  width: 100%;
+  max-width: 900px;       /* horizontal me space ke liye wide */
+  display: flex;          
+  justify-content: space-between;
+  gap: 40px;              /* gap kam kar diya scroll na ho */
+  text-align: center;
+  margin-top: 20px;
+}
+
+.feature {
+  background-color: #0f3e0f;
+  padding: 12px;
+  border-radius: 10px;
+  flex: 1;                /* sab box equal width */
+  min-width: 150px;       /* 🔹 small screen ke liye */
+}
+
+.feature h2 {
+  font-size: 1rem;
+  color: #7fff7f;
+  font-weight: 600;
+}
+
+.feature p {
+  font-size: 0.85rem;
+  color: #ccc;
+  margin-top: 5px;
+}
+
+/* Dots Indicator */
+.dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 15px;
+}
+
+.dots span {
+  width: 10px;
+  height: 4px;
+  background-color: #0f3e0f;
+  border-radius: 3px;
+}
+
+.dots .active {
+  width: 20px;
+  background-color: #1f801c;
+}
+
+/* Next Button */
+.next-btn {
+  width: 100%;
+  max-width: 400px;      /* Increased max-width from 350px → 400px */
+  padding: 14px 20px;    /* More padding for bigger click area */
+  margin-bottom: 25px;   /* Slightly more spacing from bottom */
+  background-color: #1f801c;
+  color: black;
+  font-weight: 700;       /* Slightly bolder text */
+  font-size: 1.1rem;      /* Slightly larger font */
+  border-radius: 12px;    /* Rounded corners a bit more */
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.next-btn:hover {
+  background-color: #2ca22c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .illustration { width: 150px; }
+  .feature-boxes {
+    flex-direction: column;
+    gap: 15px;
+    max-width: 400px;
+  }
+  .feature h2 { font-size: 0.95rem; }
+  .feature p { font-size: 0.8rem; }
+}
+
+@media (max-width: 480px) {
+  .illustration { width: 120px; }
+  .feature h2 { font-size: 0.85rem; }
+  .feature p { font-size: 0.75rem; }
+}
